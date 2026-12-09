@@ -1,0 +1,52 @@
+/**
+ * Learning objective: mobile-first layout and user-preference queries.
+ *
+ * Base rules assume a narrow viewport (one column). min-width queries
+ * add columns when the viewport is wide enough for the content, not
+ * because a device is named "tablet". prefers-reduced-motion shortens
+ * non-essential motion on the educational button only.
+ */
+
+.study-container {
+  /* Flexible width with a ceiling so lines of text do not span the screen. */
+  width: min(100% - var(--study-space-lg), var(--study-max-content));
+}
+
+.study-flight-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--study-space-md);
+}
+
+.study-booking-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--study-space-md);
+  margin-block: var(--study-space-lg);
+}
+
+/*
+ * 48rem is 768px at a 16px root font size, but rem tracks the user's
+ * font size. Content — two flight cards side by side — drives the number.
+ */
+@media (min-width: 48rem) {
+  .study-flight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .study-booking-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .study-booking-form .study-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-button {
+    transition: none;
+  }
+}

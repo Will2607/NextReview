@@ -1,0 +1,81 @@
+/**
+ * Learning objective: centralize visual decisions as CSS custom properties.
+ *
+ * Primitive tokens store raw values (a blue, a spacing step). Semantic
+ * tokens name a role (primary action, body text) and point at primitives.
+ * Changing a semantic token updates every rule that uses that role.
+ *
+ * :root is the document element. Properties declared here inherit unless a
+ * descendant overrides them. var() substitutes the computed value at the
+ * element where it is used — it is not a JavaScript variable snapshot.
+ */
+
+:root {
+  /* Primitive color values. Hex is a concrete swatch, not a role. */
+  --study-color-blue-700: #1d4ed8;
+  --study-color-blue-800: #1e40af;
+  --study-color-blue-300: #93c5fd;
+  --study-color-slate-50: #f8fafc;
+  --study-color-slate-200: #e2e8f0;
+  --study-color-slate-700: #334155;
+  --study-color-slate-900: #0f172a;
+  --study-color-gray-50: #f9fafb;
+  --study-color-gray-900: #111827;
+  --study-color-white: #ffffff;
+  --study-color-amber-800: #92400e;
+
+  /* Primitive type. Arial remains available without loading a webfont. */
+  --study-font-sans: Arial, Helvetica, sans-serif;
+  --study-font-size-sm: 0.875rem;
+  --study-font-size-md: 1rem;
+  --study-font-size-lg: 1.25rem;
+  --study-font-size-xl: 1.75rem;
+  --study-line-height-tight: 1.25;
+  --study-line-height-normal: 1.5;
+
+  /* Primitive spacing and shape. rem scales with the root font size. */
+  --study-space-xs: 0.25rem;
+  --study-space-sm: 0.5rem;
+  --study-space-md: 1rem;
+  --study-space-lg: 1.5rem;
+  --study-space-xl: 2rem;
+  --study-radius-sm: 0.25rem;
+  --study-radius-md: 0.5rem;
+  --study-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.12);
+  --study-max-content: 56rem;
+
+  /*
+   * Semantic tokens: roles in the interface. Components should consume
+   * these names so a theme can retarget the role without rewriting rules.
+   */
+  --study-color-primary: var(--study-color-blue-700);
+  --study-color-primary-text: var(--study-color-white);
+  --study-color-surface: var(--study-color-slate-50);
+  --study-color-surface-raised: var(--study-color-white);
+  --study-color-text: var(--study-color-slate-900);
+  --study-color-text-muted: var(--study-color-slate-700);
+  --study-color-border: var(--study-color-slate-200);
+  --study-color-link: var(--study-color-blue-800);
+  --study-color-focus: var(--study-color-blue-700);
+  --study-color-status: var(--study-color-amber-800);
+}
+
+/*
+ * Theme boundary: descendants of this element inherit the overridden
+ * semantic tokens. Primitive swatches stay the same; roles change.
+ * Pairings are chosen for reasonable contrast. They are not a certified
+ * WCAG audit.
+ */
+.study-theme[data-theme="dark"] {
+  --study-color-primary: var(--study-color-blue-300);
+  --study-color-primary-text: var(--study-color-slate-900);
+  --study-color-surface: var(--study-color-gray-900);
+  --study-color-surface-raised: #1f2937;
+  --study-color-text: var(--study-color-gray-50);
+  --study-color-text-muted: #d1d5db;
+  --study-color-border: #374151;
+  --study-color-link: var(--study-color-blue-300);
+  --study-color-focus: var(--study-color-blue-300);
+  --study-color-status: #fbbf24;
+  --study-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+}

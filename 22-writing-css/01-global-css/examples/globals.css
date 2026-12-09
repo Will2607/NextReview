@@ -1,0 +1,165 @@
+/**
+ * Learning objective: global foundations that are not scoped to one
+ * component. Selectors here match any element in the document that
+ * satisfies them, regardless of which React file rendered that element.
+ *
+ * Tokens must already be declared (see design-tokens.css) so var() can
+ * substitute semantic values. :where() keeps some base rules at
+ * specificity 0-0-0 so later class rules can override them without
+ * escalating selector weight.
+ */
+
+/* Border-box includes padding and border in the stated width. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+ * Document canvas. color and font-family inherit to text descendants.
+ * background-color and margin do not inherit; they apply to body itself.
+ */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--study-font-sans);
+  font-size: var(--study-font-size-md);
+  line-height: var(--study-line-height-normal);
+  color: var(--study-color-text);
+  background-color: var(--study-color-surface);
+}
+
+/*
+ * Low-specificity heading rhythm. :where() contributes 0-0-0 so a later
+ * .study-page-heading rule can win without fighting type selectors.
+ */
+:where(h1, h2, h3) {
+  line-height: var(--study-line-height-tight);
+  margin-block: 0 var(--study-space-md);
+}
+
+:where(p) {
+  margin-block: 0 var(--study-space-md);
+}
+
+/* Form controls otherwise keep the browser's default UI font. */
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(a) {
+  color: var(--study-color-link);
+}
+
+:where(a:hover) {
+  text-decoration-thickness: 0.12em;
+}
+
+/*
+ * Keyboard focus. :focus-visible matches when the user agent determines
+ * the focus change should be highlighted (typically keyboard). Do not
+ * remove outlines unless an equivalent indicator exists.
+ */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 0.1875rem solid var(--study-color-focus);
+  outline-offset: 0.125rem;
+}
+
+/* Educational, study-prefixed classes. Prefixing reduces collisions; it is not scoping. */
+
+.study-container {
+  width: min(100% - var(--study-space-lg), var(--study-max-content));
+  margin-inline: auto;
+  padding-block: var(--study-space-xl);
+}
+
+.study-page-heading {
+  font-size: var(--study-font-size-xl);
+  font-weight: 700;
+}
+
+.study-lede {
+  color: var(--study-color-text-muted);
+  max-width: 40rem;
+}
+
+.study-flight-card {
+  background-color: var(--study-color-surface-raised);
+  border: 0.0625rem solid var(--study-color-border);
+  border-radius: var(--study-radius-md);
+  box-shadow: var(--study-shadow-sm);
+  padding: var(--study-space-md);
+}
+
+.study-flight-card-title {
+  margin: 0;
+  font-size: var(--study-font-size-lg);
+}
+
+.study-flight-card-meta {
+  margin: var(--study-space-sm) 0 0;
+  color: var(--study-color-text-muted);
+}
+
+.study-status {
+  margin: var(--study-space-sm) 0 0;
+  font-size: var(--study-font-size-sm);
+  font-weight: 600;
+  color: var(--study-color-status);
+}
+
+.study-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--study-space-xs);
+}
+
+.study-label {
+  font-weight: 600;
+}
+
+.study-input,
+.study-select {
+  padding: var(--study-space-sm) var(--study-space-md);
+  border: 0.0625rem solid var(--study-color-border);
+  border-radius: var(--study-radius-sm);
+  background-color: var(--study-color-surface-raised);
+  color: var(--study-color-text);
+}
+
+.study-link {
+  color: var(--study-color-link);
+}
+
+.study-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--study-space-sm) var(--study-space-md);
+  border: 0;
+  border-radius: var(--study-radius-sm);
+  background-color: var(--study-color-primary);
+  color: var(--study-color-primary-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.study-button:hover {
+  filter: brightness(0.95);
+}
+
+.study-theme {
+  margin-block-start: var(--study-space-xl);
+  padding: var(--study-space-lg);
+  border-radius: var(--study-radius-md);
+  background-color: var(--study-color-surface);
+  color: var(--study-color-text);
+  border: 0.0625rem solid var(--study-color-border);
+}
+
+.study-theme-heading {
+  margin: 0 0 var(--study-space-md);
+  font-size: var(--study-font-size-lg);
+}
