@@ -1,0 +1,44 @@
+/**
+ * Learning objective: component-specific styles whose local class names
+ * are transformed at build time. .card here does not collide with .card
+ * in another module. These names need no global study- prefix.
+ *
+ * Custom properties use fallbacks so this file does not depend on the
+ * previous Global CSS lesson being imported.
+ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--study-space-sm, 0.5rem);
+  padding: var(--study-space-md, 1rem);
+  border: 0.0625rem solid var(--study-color-border, #e2e8f0);
+  border-radius: var(--study-radius-md, 0.5rem);
+  background-color: var(--study-color-surface-raised, #ffffff);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--study-color-text, #0f172a);
+}
+
+.route {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--study-color-text-muted, #334155);
+}
+
+.description {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--study-color-text-muted, #334155);
+}
+
+.price {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--study-color-text, #0f172a);
+}
