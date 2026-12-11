@@ -1,0 +1,39 @@
+/**
+ * Learning objective: a standalone Tailwind CSS 4 entry stylesheet.
+ *
+ * @import "tailwindcss" is processed by Tailwind + PostCSS (or an equivalent
+ * pipeline). It is not a browser-native import of the framework by itself.
+ *
+ * Do not add this file next to an existing full Tailwind entry without
+ * considering duplicate Preflight, theme, and utilities layers.
+ * Do not apply this file to the repository's live applications.
+ */
+
+@import "tailwindcss";
+
+/*
+ * @theme registers design tokens that also generate utilities.
+ * --color-study-brand  →  bg-study-brand, text-study-brand, …
+ * --color-study-surface → bg-study-surface
+ * --color-study-text    → text-study-text
+ * --radius-study-card   → rounded-study-card
+ * These declarations belong at the top level of a Tailwind entry CSS file.
+ */
+@theme {
+  --color-study-brand: #1d4ed8;
+  --color-study-surface: #f1f5f9;
+  --color-study-text: #0f172a;
+  --radius-study-card: 0.75rem;
+}
+
+/*
+ * :root custom properties do not create utilities. They are ordinary CSS
+ * variables for rules or arbitrary values such as text-[var(--study-note-color)].
+ */
+:root {
+  --study-note-color: #334155;
+}
+
+.study-theme-note {
+  color: var(--study-note-color);
+}
