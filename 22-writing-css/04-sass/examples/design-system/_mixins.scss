@@ -1,0 +1,41 @@
+// Reusable styling primitives. Mixins emit CSS into the including selector.
+// Namespaces make the origin of each token and function explicit.
+
+@use "tokens" as tokens;
+@use "functions" as functions;
+
+// min-width media query. @content is the caller's nested block.
+@mixin from-md {
+  @media (min-width: tokens.$breakpoint-md) {
+    @content;
+  }
+}
+
+@mixin from-lg {
+  @media (min-width: tokens.$breakpoint-lg) {
+    @content;
+  }
+}
+
+// Keyboard focus. Do not remove outlines without this (or equivalent) replacement.
+@mixin focus-visible {
+  &:focus-visible {
+    outline: 0.1875rem solid tokens.$color-focus;
+    outline-offset: 0.125rem;
+  }
+}
+
+// Shared card chrome. Callers still own layout unique to the component.
+@mixin card-surface {
+  padding: functions.space("md");
+  border: 1px solid tokens.$color-border;
+  border-radius: tokens.$radius-md;
+  background-color: tokens.$color-surface-raised;
+}
+
+// Hover only when the control is not disabled.
+@mixin hover-border {
+  &:hover:not(:disabled) {
+    border-color: tokens.$brand-primary;
+  }
+}

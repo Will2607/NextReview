@@ -1,0 +1,11 @@
+// Public design-system entry. Consumers @use this file (the folder resolves
+// to _index.scss) and then read members as ds.$brand-primary, ds.space("md"),
+// or @include ds.card-surface.
+//
+// @forward re-exports public members to whoever @use-s this module.
+// @forward does not make those members available inside this file; that is
+// why this index does not call the mixins itself.
+
+@forward "tokens";
+@forward "functions";
+@forward "mixins";

@@ -1,0 +1,19 @@
+// Token lookup helpers. Functions return values; they do not emit rules.
+// Invalid keys fail at compile time so a typo cannot silently paint the wrong fare.
+
+@use "sass:map";
+@use "tokens" as tokens;
+
+@function space($name) {
+  @if not map.has-key(tokens.$spacing-scale, $name) {
+    @error "Unknown spacing token `#{$name}`. Use xs, sm, md, lg, or xl.";
+  }
+  @return map.get(tokens.$spacing-scale, $name);
+}
+
+@function fare-color($category) {
+  @if not map.has-key(tokens.$fare-colors, $category) {
+    @error "Unknown fare category `#{$category}`. Use economy, business, or first.";
+  }
+  @return map.get(tokens.$fare-colors, $category);
+}

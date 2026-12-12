@@ -1,0 +1,83 @@
+// Standalone SCSS example: variables, a function, mixins, nesting, &, and a
+// breakpoint. It does not import the design-system folder so it can be compiled
+// on its own with modern Dart Sass when that tooling is available.
+// This collection does not compile the file.
+
+@use "sass:map";
+@use "sass:math";
+@use "sass:color";
+
+// Compile-time tokens. These names disappear from the CSS output.
+$brand-primary: #1746a2;
+$space-md: 1rem;
+$font-size-title: 1.25rem;
+$breakpoint-md: 48rem;
+$border-muted: #e2e8f0;
+
+$fare-colors: (
+  "economy": #0f766e,
+  "business": #1746a2,
+  "first": #7c3aed,
+);
+
+// A function returns a value. It does not emit CSS by itself.
+@function fare-color($name) {
+  @if not map.has-key($fare-colors, $name) {
+    @return $brand-primary;
+  }
+  @return map.get($fare-colors, $name);
+}
+
+// A mixin emits declarations into the selector that includes it.
+@mixin card-surface {
+  padding: $space-md;
+  border: 1px solid $border-muted;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+}
+
+// @content lets the caller supply nested rules inside a media query.
+@mixin from-md {
+  @media (min-width: $breakpoint-md) {
+    @content;
+  }
+}
+
+.flight-card {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  gap: math.div($space-md, 2);
+
+  .title {
+    margin: 0;
+    font-size: $font-size-title;
+    font-weight: 600;
+    color: $brand-primary;
+  }
+
+  .fare {
+    margin: 0;
+    color: fare-color("business");
+  }
+
+  // & is the parent selector, so this becomes .flight-card:hover
+  &:hover {
+    border-color: color.scale($brand-primary, $lightness: 20%);
+  }
+
+  &:focus-visible {
+    outline: 0.1875rem solid $brand-primary;
+    outline-offset: 0.125rem;
+  }
+
+  &.is-sold-out {
+    opacity: 0.6;
+  }
+
+  @include from-md {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

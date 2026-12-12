@@ -1,0 +1,37 @@
+// Global application foundations. Component chrome belongs in .module.scss files.
+// Compile-time Sass tokens initialize runtime CSS custom properties so a later
+// theme can override --study-color-text without recompiling every component.
+
+@use "../design-system" as ds;
+
+:root {
+  --study-color-primary: #{ds.$brand-primary};
+  --study-color-text: #{ds.$color-text};
+  --study-color-text-muted: #{ds.$color-text-muted};
+  --study-color-surface: #{ds.$color-surface};
+  --study-color-border: #{ds.$color-border};
+  --study-color-focus: #{ds.$color-focus};
+  --study-space-md: #{ds.$space-md};
+  --study-font-sans: #{ds.$font-sans};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--study-font-sans);
+  font-size: ds.$font-size-md;
+  line-height: ds.$line-height-normal;
+  color: var(--study-color-text);
+  background-color: var(--study-color-surface);
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 0.1875rem solid var(--study-color-focus);
+  outline-offset: 0.125rem;
+}

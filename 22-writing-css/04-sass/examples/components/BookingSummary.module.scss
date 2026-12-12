@@ -1,0 +1,65 @@
+// Component-level summary layout. Global type and reset stay in globals.scss.
+
+@use "../design-system" as ds;
+
+.summary {
+  @include ds.card-surface;
+  display: flex;
+  flex-direction: column;
+  gap: ds.space("md");
+  max-width: 28rem;
+}
+
+.title {
+  margin: 0;
+  font-size: ds.$font-size-lg;
+  font-weight: 600;
+  color: ds.$brand-primary;
+}
+
+.rows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: ds.space("sm");
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: ds.space("md");
+}
+
+.label {
+  margin: 0;
+  color: ds.$color-text-muted;
+}
+
+.value {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: ds.$color-text;
+}
+
+.total {
+  margin-block-start: ds.space("sm");
+  padding-block-start: ds.space("sm");
+  border-block-start: 1px solid ds.$color-border;
+
+  @include ds.from-md {
+    font-size: ds.$font-size-lg;
+  }
+}
+
+.totalLabel {
+  margin: 0;
+  font-weight: 700;
+  color: ds.$color-text;
+}
+
+.totalValue {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: ds.$brand-primary;
+}

@@ -1,0 +1,51 @@
+// Design tokens for the airline study system.
+// This partial defines values only. It must not emit global CSS rules,
+// so that @use / @forward of tokens does not duplicate selectors.
+
+$brand-primary: #1746a2 !default;
+$brand-primary-hover: #123a86 !default;
+$brand-on-primary: #ffffff !default;
+
+$color-text: #0f172a !default;
+$color-text-muted: #334155 !default;
+$color-surface: #f8fafc !default;
+$color-surface-raised: #ffffff !default;
+$color-border: #e2e8f0 !default;
+$color-focus: #1746a2 !default;
+$color-danger: #b91c1c !default;
+$color-success: #0f766e !default;
+
+$font-sans: Arial, Helvetica, sans-serif !default;
+$font-size-sm: 0.875rem !default;
+$font-size-md: 1rem !default;
+$font-size-lg: 1.25rem !default;
+$font-size-xl: 1.75rem !default;
+$line-height-tight: 1.25 !default;
+$line-height-normal: 1.5 !default;
+
+$space-xs: 0.25rem !default;
+$space-sm: 0.5rem !default;
+$space-md: 1rem !default;
+$space-lg: 1.5rem !default;
+$space-xl: 2rem !default;
+
+$radius-sm: 0.25rem !default;
+$radius-md: 0.5rem !default;
+$radius-lg: 0.75rem !default;
+
+$breakpoint-md: 48rem !default;
+$breakpoint-lg: 64rem !default;
+
+$spacing-scale: (
+  "xs": $space-xs,
+  "sm": $space-sm,
+  "md": $space-md,
+  "lg": $space-lg,
+  "xl": $space-xl,
+);
+
+$fare-colors: (
+  "economy": #0f766e,
+  "business": #1746a2,
+  "first": #7c3aed,
+);

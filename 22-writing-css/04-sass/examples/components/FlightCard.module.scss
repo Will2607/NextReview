@@ -1,0 +1,77 @@
+// Local CSS Module classes for FlightCard. Sass compiles first; then the
+// module transform hashes class names. Nesting stays one level deep.
+
+@use "../design-system" as ds;
+
+.card {
+  @include ds.card-surface;
+  @include ds.focus-visible;
+  @include ds.hover-border;
+  display: flex;
+  flex-direction: column;
+  gap: ds.space("sm");
+
+  @include ds.from-md {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space("xs");
+}
+
+.airline {
+  margin: 0;
+  font-size: ds.$font-size-sm;
+  color: ds.$color-text-muted;
+}
+
+.flightNumber {
+  margin: 0;
+  font-size: ds.$font-size-lg;
+  font-weight: 600;
+  line-height: ds.$line-height-tight;
+  color: ds.$brand-primary;
+}
+
+.route,
+.times {
+  margin: 0;
+  color: ds.$color-text;
+}
+
+.times {
+  font-size: ds.$font-size-sm;
+  color: ds.$color-text-muted;
+}
+
+.fare {
+  margin: 0;
+  font-size: ds.$font-size-sm;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.economy {
+  color: ds.fare-color("economy");
+}
+
+.business {
+  color: ds.fare-color("business");
+}
+
+.first {
+  color: ds.fare-color("first");
+}
+
+.price {
+  margin: 0;
+  font-size: ds.$font-size-lg;
+  font-weight: 700;
+  color: ds.$color-text;
+}
