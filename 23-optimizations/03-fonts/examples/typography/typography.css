@@ -1,0 +1,112 @@
+/*
+ * Scoped design-system typography.
+ *
+ * Semantic tokens read optional Next.js font variables and fall back to system
+ * families when those variables were not defined. The fallback is the second
+ * argument of var(), so this file does not refer to itself and does not form
+ * a circular custom property.
+ *
+ * Import this stylesheet from an application entry point that is allowed to
+ * load it, such as the root layout. The example components do not import it,
+ * because a feature component is not always a legal place for global CSS.
+ */
+
+.nr-type {
+  --nr-font-sans: var(--font-application-sans, var(--font-primary-sans, ui-sans-serif, system-ui, sans-serif));
+  --nr-font-mono: var(--font-application-mono, var(--font-reference-mono, ui-monospace, monospace));
+  --nr-size-caption: 0.875rem;
+  --nr-size-label: 0.875rem;
+  --nr-size-body: 1rem;
+  --nr-size-technical: 0.9375rem;
+  --nr-size-subheading: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --nr-size-heading: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  --nr-leading-body: 1.5;
+  --nr-leading-heading: 1.25;
+
+  color: #1b2430;
+  background-color: #f7f8fa;
+  font-family: var(--nr-font-sans);
+  font-size: var(--nr-size-body);
+  font-weight: 400;
+  line-height: var(--nr-leading-body);
+}
+
+.nr-type__heading {
+  margin: 0;
+  font-family: var(--nr-font-sans);
+  font-size: var(--nr-size-heading);
+  font-weight: 600;
+  line-height: var(--nr-leading-heading);
+}
+
+.nr-type__subheading {
+  margin: 0;
+  font-family: var(--nr-font-sans);
+  font-size: var(--nr-size-subheading);
+  font-weight: 600;
+  line-height: var(--nr-leading-heading);
+}
+
+.nr-type__body {
+  margin: 0;
+  font-size: var(--nr-size-body);
+  line-height: var(--nr-leading-body);
+}
+
+.nr-type__label {
+  margin: 0;
+  font-size: var(--nr-size-label);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nr-type__caption {
+  margin: 0;
+  font-size: var(--nr-size-caption);
+  line-height: 1.4;
+}
+
+.nr-type__technical {
+  margin: 0;
+  font-family: var(--nr-font-mono);
+  font-size: var(--nr-size-technical);
+  line-height: 1.4;
+}
+
+/*
+ * Tabular figures keep digits the same width when the selected font supports
+ * them. The family stays the text face. A monospace family is a different role.
+ */
+.nr-type__numeric {
+  margin: 0;
+  font-family: var(--nr-font-sans);
+  font-size: var(--nr-size-body);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: var(--nr-leading-body);
+  text-align: end;
+}
+
+.nr-payment {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 28rem;
+  padding: 1rem;
+}
+
+.nr-payment__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.nr-payment__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.nr-payment__total {
+  font-weight: 700;
+}

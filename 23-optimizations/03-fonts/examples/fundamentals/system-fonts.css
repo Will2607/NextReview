@@ -1,0 +1,47 @@
+/*
+ * System font stacks for a performance-sensitive interface.
+ *
+ * The browser walks each font-family list until it finds a face it can use.
+ * No file is downloaded for these generic and platform families. The face that
+ * wins can differ between operating systems, so a checkout screen on Windows
+ * and the same screen on macOS will not necessarily render the same family.
+ *
+ * That trade is appropriate when immediate, stable text matters more than a
+ * single branded outline. This file does not reference an external font host
+ * or a font file that would have to be added to the repository.
+ */
+
+.nr-system-fonts {
+  font-family: ui-sans-serif, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1b2430;
+}
+
+.nr-system-fonts__body {
+  font-family: ui-sans-serif, "Segoe UI", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.nr-system-fonts__heading {
+  font-family: ui-sans-serif, "Segoe UI", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.nr-system-fonts__editorial {
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.nr-system-fonts__technical {
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
