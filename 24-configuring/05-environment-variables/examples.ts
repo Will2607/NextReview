@@ -17,7 +17,7 @@
  *
  * PAYMENT_API_URL=https://payments.example.com
  * PAYMENT_SECRET_KEY=example-only-not-a-secret
- * PAYMENT_TIMEOUT_MS=5000
+ * PAYMENT_TIMEOUT_MS=5000-
  *
  * APP_ENV=development
  *
